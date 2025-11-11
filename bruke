@@ -1,0 +1,75 @@
+<!doctype html>
+</label>
+<label class="small">E-post
+<input type="email" name="email" required placeholder="mejlen@exempel.se">
+</label>
+<label class="small">Meddelande
+<textarea name="message" rows="4" required placeholder="Berätta vad du behöver..."></textarea>
+</label>
+<button type="submit">Skicka</button>
+<div id="formStatus" class="small" role="status" aria-live="polite"></div>
+</form>
+</aside>
+</section>
+
+
+<section id="tjanster" style="margin-top:28px">
+<h2>Våra tjänster</h2>
+<div class="grid">
+<div class="card"><h3>Webbutveckling</h3><p class="small">HTML/CSS/JS, WordPress, eller React-lösningar.</p></div>
+<div class="card"><h3>Design</h3><p class="small">UI/UX-design och prototyping.</p></div>
+<div class="card"><h3>Underhåll</h3><p class="small">Hosting, säkerhet och uppdateringar.</p></div>
+</div>
+</section>
+
+
+<section id="om" style="margin-top:28px">
+<h2>Om oss</h2>
+<div class="card">
+<p class="small">Vi bygger moderna webbplatser med fokus på användare och prestanda. Denna demo är fri att använda och modifiera.</p>
+</div>
+</section>
+
+
+<section id="kontakt" style="margin-top:28px">
+<h2>Kontakt</h2>
+<div class="card">
+<p class="small">E-post: hej@exempel.se • Telefon: 070-123 45 67</p>
+</div>
+</section>
+</main>
+
+
+<footer>
+<div class="small">© {ÅR} Företag &middot; Demo. Byggd med kärlek. Design: minimalistisk.</div>
+</footer>
+</div>
+
+
+<script>
+// Enkel formulärhantering (klient-sida). Byt ut med riktig backend i produktion.
+function handleSubmit(e){
+e.preventDefault();
+const f = e.target;
+const status = document.getElementById('formStatus');
+const name = f.name.value.trim();
+const email = f.email.value.trim();
+const message = f.message.value.trim();
+if(!name || !email || !message){ status.textContent = 'Vänligen fyll i alla fält.'; return false }
+// Simulera skick
+status.textContent = 'Skickar...';
+setTimeout(()=>{
+status.textContent = 'Tack! Ditt meddelande är skickat (demo).';
+f.reset();
+},900);
+return false;
+}
+
+
+// Sätt årtal i footern
+document.addEventListener('DOMContentLoaded',()=>{
+document.querySelector('footer .small').innerHTML = document.querySelector('footer .small').innerHTML.replace('{ÅR}', new Date().getFullYear());
+});
+</script>
+</body>
+</html>
